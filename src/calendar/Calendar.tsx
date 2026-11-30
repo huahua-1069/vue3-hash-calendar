@@ -329,23 +329,23 @@ export default defineComponent({
       }
 
       currentYearMonth.value = { year: date.year, month: date.month };
-      dateClick(date);
 
       if (props.selectType === 'single') {
-        const { day, hours, minutes } = checkedDate.value[0];
-
-        let emitDate: string | Date = transHourMinuteToDate({
+        const checked = checkedDate.value[0];
+        const lastDayOfMonth = new Date(
+          date.year,
+          date.month + 1,
+          0
+        ).getDate();
+        const nextDate: CalendarDateType = {
           ...currentYearMonth.value,
-          day,
-          hours,
-          minutes,
-        });
+          day: Math.min(checked.day, lastDayOfMonth),
+          hours: checked.hours,
+          minutes: checked.minutes,
+        };
 
-        if (props.format) {
-          emitDate = formatDate(emitDate, props.format, props.lang);
-        }
-
-        emit('change', emitDate);
+        checkedDate.value = [nextDate];
+        currDateTime.value = transHourMinuteToDate(nextDate);
       }
     };
 

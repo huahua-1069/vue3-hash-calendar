@@ -293,3 +293,32 @@ test('test change event by change-year-fast', async () => {
   await yearContent[16].trigger('click');
   expect(onChange).toHaveBeenLastCalledWith(new Date(2033, 4, 1, 1, 1));
 });
+
+test('clamps invalid day when change-year-fast switches to February', async () => {
+  const onChange = jest.fn();
+  const onConfirm = jest.fn();
+  const wrapper = mount(Calendar, {
+    props: {
+      changeYearFast: true,
+      defaultDatetime: new Date(2026, 9, 30, 10, 11),
+      model: 'dialog',
+      visible: true,
+      onChange,
+      onConfirm,
+    },
+  });
+  await later(200);
+
+  await wrapper.find('.calendar_title_date_year').trigger('click');
+  const monthItems = wrapper.findAll('.year-body-item-content');
+  await monthItems[13].trigger('click');
+
+  expect(onChange).toHaveBeenLastCalledWith(new Date(2026, 1, 28, 10, 11));
+  expect(wrapper.find('.calendar_title_date_year').text()).toBe(
+    '2026年02月28日'
+  );
+
+  const confirmButtons = wrapper.findAll('.calendar_confirm');
+  await confirmButtons[1].trigger('click');
+  expect(onConfirm).toHaveBeenLastCalledWith(new Date(2026, 1, 28, 10, 11));
+});
