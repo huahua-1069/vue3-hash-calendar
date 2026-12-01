@@ -1,20 +1,20 @@
 {
-  "name": "vue3-hash-calendar",
-  "version": "1.1.3",
+  "name": "@a_shuai456/vue3-hash-calendar",
+  "version": "1.1.4",
   "author": "HashTang",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TangSY/vue3-hash-calendar.git"
+    "url": "https://github.com/huahua-1069/vue3-hash-calendar.git"
   },
   "bugs": {
-    "url": "https://github.com/TangSY/vue3-hash-calendar/issues"
+    "url": "https://github.com/huahua-1069/vue3-hash-calendar/issues"
   },
-  "homepage": "https://calendar.hxkj.vip",
+  "homepage": "https://github.com/huahua-1069/vue3-hash-calendar#readme",
   "license": "MIT",
   "description": "vue 周 月 时间选择器，基于 vue 3.x 版本",
   "main": "lib/vue3-hash-calendar.js",
   "module": "es/index.js",
-  "style": "lib/index.css",
+  "style": "es/index.css",
   "typings": "lib/index.d.ts",
   "files": [
     "lib",
@@ -62,5 +62,9 @@
   "browserslist": [
     "Chrome >= 51",
     "iOS >= 10"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
